@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV — Amit Haim</title>
+  <meta name="description" content="Curriculum Vitae of Amit Haim, Lecturer at Tel Aviv University Faculty of Law." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖</text></svg>" />
+  <style>
+    /* CV-specific overrides */
+    .cv-download-bar {
+      background: var(--bg-light);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 0;
+    }
+    .cv-download-bar .page-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .cv-download-bar p { font-size: 0.875rem; color: var(--text-muted); }
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--navy);
+      color: #fff;
+      padding: 0.5rem 1.2rem;
+      border-radius: 3px;
+      font-size: 0.85rem;
+      transition: background 0.2s;
+    }
+    .btn-download:hover { background: var(--accent); text-decoration: none; }
+    .cv-section { padding: 2rem 0; border-top: 1px solid var(--border); }
+    .cv-section:first-child { padding-top: 2.5rem; border-top: none; }
+    .two-col { display: grid; grid-template-columns: 160px 1fr; gap: 1rem; margin-bottom: 1rem; align-items: baseline; }
+    .two-col-year { font-size: 0.85rem; color: var(--text-muted); }
+    .two-col-content strong { font-size: 0.95rem; }
+    .two-col-content .detail { font-size: 0.875rem; color: var(--text-muted); }
+    @media (max-width: 600px) { .two-col { grid-template-columns: 1fr; gap: 0.1rem; } }
+  </style>
+</head>
+<body>
+
+<!-- ── Navigation ──────────────────────────────────────────── -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">Amit Haim</a>
+    <button class="nav-toggle" aria-label="Toggle menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="publications.html">Publications</a>
+      <a href="teaching.html">Teaching</a>
+      <a href="cv.html" class="active">CV</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Page header ─────────────────────────────────────────── -->
+<header class="page-header">
+  <h1>Curriculum Vitae</h1>
+</header>
+
+<!-- ── Download bar ────────────────────────────────────────── -->
+<div class="cv-download-bar">
+  <div class="page-wrapper">
+    <p>Full CV — last updated November 2025</p>
+    <!--
+      To link a PDF of your CV, upload the file to the repository
+      (e.g., as "Amit_Haim_CV.pdf") and update the href below.
+    -->
+    <a class="btn-download" href="Amit_Haim_CV.pdf" target="_blank" rel="noopener">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download PDF
+    </a>
+  </div>
+</div>
+
+<!-- ── Main content ─────────────────────────────────────────── -->
+<main>
+  <div class="page-wrapper">
+
+    <!-- Academic Positions -->
+    <div class="cv-section">
+      <h2 class="section-title">Academic Positions</h2>
+
+      <div class="two-col">
+        <span class="two-col-year">2025 – present</span>
+        <div class="two-col-content">
+          <strong>Lecturer (Tenure Track)</strong>
+          <div class="detail">Faculty of Law, Tel Aviv University</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <span class="two-col-year">2024 – 2025</span>
+        <div class="two-col-content">
+          <strong>Post-Doctoral Research Fellow</strong>
+          <div class="detail">Max Planck Institute for Research on Collective Goods, Bonn</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <span class="two-col-year">2021 – 2022</span>
+        <div class="two-col-content">
+          <strong>Visiting Fellow</strong>
+          <div class="detail">Information Law Institute, NYU School of Law, New York</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Education -->
+    <div class="cv-section">
+      <h2 class="section-title">Education</h2>
+
+      <div class="two-col">
+        <span class="two-col-year">2020 – 2024</span>
+        <div class="two-col-content">
+          <strong>J.S.D., Stanford Law School</strong>
+          <div class="detail">Dissertation: <em>Administrative Discretion in the Age of Algorithms: Conceptual and Empirical Inquiries</em></div>
+          <div class="detail">Committee: David Freeman Engstrom (Chair), Anne Joseph O'Connell, Robert J. MacCoun, Katherine J. Strandburg</div>
+          <div class="detail">Research Assistant to Professor Julian Nyarko</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <span class="two-col-year">2019 – 2020</span>
+        <div class="two-col-content">
+          <strong>J.S.M. (SPILS), Stanford Law School</strong>
+          <div class="detail">Fulbright Master's Fellow</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <span class="two-col-year">2018</span>
+        <div class="two-col-content">
+          <strong>LL.B. &amp; B.A. in Humanities — <em>magna cum laude</em>, Hebrew University of Jerusalem</strong>
+          <div class="detail">Dean's Award for Outstanding Academic Achievement</div>
+          <div class="detail">Editorial Board Member, Hebrew University Law Review</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <span class="two-col-year">2018</span>
+        <div class="two-col-content">
+          <strong>Exchange Student Fellow, Humboldt University of Berlin</strong>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <span class="two-col-year">2010</span>
+        <div class="two-col-content">
+          <strong>International Baccalaureate, Mahindra United World College of India</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Publications -->
+    <div class="cv-section">
+      <h2 class="section-title">Publications</h2>
+      <p style="font-size:0.9rem; margin-bottom:1rem;">
+        See the <a href="publications.html">Publications page</a> for the full list with links and abstracts.
+      </p>
+
+      <p style="font-size:0.85rem; font-style:italic; color:var(--text-muted); margin-bottom:0.75rem;">Journal Articles</p>
+      <ol style="font-size:0.9rem; padding-left:1.25rem; display:flex; flex-direction:column; gap:0.6rem;">
+        <li>Amit Haim, <em>How Binding Is Administrative Guidance? An Empirical Study of Guidance, Rules, and the Courts Telling Them Apart</em>, 22 J. Empirical L. Studies 655 (2025)</li>
+        <li>Amit Haim &amp; Dvir Yogev, <em>What Do People Want from Algorithms? Public Perceptions of Algorithms in Government</em>, 49 Law &amp; Human Behavior 263 (2025)</li>
+        <li>Amit Haim, <em>The Administrative State and Artificial Intelligence: Towards the Internal Law of Administrative Algorithms</em>, 14 UC Irvine Law Review 103 (2024)</li>
+        <li>David Freeman Engstrom &amp; Amit Haim, <em>Regulating Government AI and the Challenge of Sociotechnical Design</em>, 19 Annual Review of Law and Social Sciences 277 (2023)</li>
+        <li>Amit Haim &amp; Itay Ravid, <em>Progressive Algorithms</em>, 12 UC Irvine Law Review 527 (2022)</li>
+      </ol>
+
+      <p style="font-size:0.85rem; font-style:italic; color:var(--text-muted); margin-top:1rem; margin-bottom:0.75rem;">Conference Proceedings</p>
+      <ol start="6" style="font-size:0.9rem; padding-left:1.25rem; display:flex; flex-direction:column; gap:0.6rem;">
+        <li>Aniket Kesari &amp; Amit Haim, <em>Image Analysis Approach to Trademark Congestion and Depletion</em>, Proceedings of the 19th Int'l Conf. on Artificial Intelligence &amp; Law, ACM (2023)</li>
+        <li>Amit Haim, <em>Binding Language in Administrative Guidance Documents</em>, Proceedings of the 19th Int'l Conf. on Artificial Intelligence &amp; Law, ACM (2023)</li>
+      </ol>
+
+      <p style="font-size:0.85rem; font-style:italic; color:var(--text-muted); margin-top:1rem; margin-bottom:0.75rem;">Reports</p>
+      <ol start="8" style="font-size:0.9rem; padding-left:1.25rem; display:flex; flex-direction:column; gap:0.6rem;">
+        <li>David Freeman Engstrom, Amit Haim &amp; Daniel E. Ho, <em>Hearing Rights and Algorithmic Governance</em>, in <em>Government by Algorithm: AI in Federal Administrative Agencies</em> 82 (2020). Report submitted to the Administrative Conference of the U.S.</li>
+        <li>Amit Haim, <em>What is Artificial Intelligence? Towards a Unified Definition in Law and Regulation in Israel</em> (Hebrew) (Report)</li>
+      </ol>
+
+      <p style="font-size:0.85rem; font-style:italic; color:var(--text-muted); margin-top:1rem; margin-bottom:0.75rem;">Working Papers</p>
+      <ol start="10" style="font-size:0.9rem; padding-left:1.25rem; display:flex; flex-direction:column; gap:0.6rem;">
+        <li>Amit Haim, <em>Hybrid Discretion</em>, Theoretical Inquiries in Law (expected 2026)</li>
+        <li>Amit Haim &amp; Rhema Vaithianathan, <em>Implementing Predictive Algorithms in the Frontlines of the Administrative State: Empirical Evidence from Child Protection Screening</em> (under review)</li>
+        <li>Amit Haim, Alejandro Salinas &amp; Julian Nyarko, <em>What's in a Name? Auditing Large Language Models for Race and Gender Bias</em> (2024) (under review)</li>
+        <li>Amit Haim &amp; Christoph Engel, <em>Designing Better Doors: Large Language Models for Legal Aid Triage</em> (working draft)</li>
+        <li>Amit Haim &amp; Netta Barak-Corren, <em>In this House we Believe in… Empirical Evidence? Power and Knowledge Dynamics in Congressional Hearings</em> (working draft)</li>
+        <li>Amit Haim &amp; Aniket Kesari, <em>Reasoning and Reason-Giving in AI and Law</em> (working draft)</li>
+        <li>Amit Haim, <em>Discretion and Automation in the Frontlines of the Administrative State</em> (working draft)</li>
+      </ol>
+    </div>
+
+    <!-- Teaching -->
+    <div class="cv-section">
+      <h2 class="section-title">Teaching</h2>
+
+      <p style="font-size:0.85rem; font-style:italic; color:var(--text-muted); margin-bottom:0.5rem;">Tel Aviv University</p>
+      <ul style="font-size:0.9rem; padding-left:1.25rem; display:flex; flex-direction:column; gap:0.3rem; margin-bottom:1rem; list-style:disc;">
+        <li>Public Administration and Artificial Intelligence (Seminar)</li>
+        <li>Law, Regulation and AI</li>
+        <li>Empirical Methods in Law</li>
+        <li>Law &amp; Technology Workshop</li>
+      </ul>
+
+      <p style="font-size:0.85rem; font-style:italic; color:var(--text-muted); margin-bottom:0.5rem;">Stanford University</p>
+      <ul style="font-size:0.9rem; padding-left:1.25rem; display:flex; flex-direction:column; gap:0.3rem; margin-bottom:1rem; list-style:disc;">
+        <li>Teaching Assistant — Ethics, Public Policy, and Technological Change (Professors Rob Reich, Mehran Sahami &amp; Jeremy Weinstein)</li>
+      </ul>
+
+      <p style="font-size:0.85rem; font-style:italic; color:var(--text-muted); margin-bottom:0.5rem;">Hebrew University of Jerusalem</p>
+      <ul style="font-size:0.9rem; padding-left:1.25rem; display:flex; flex-direction:column; gap:0.3rem; list-style:disc;">
+        <li>Tutor — Legal Research and Writing</li>
+        <li>Teaching Assistant — Constitutional Law (Professor Netta Barak-Corren)</li>
+      </ul>
+    </div>
+
+    <!-- Professional Experience -->
+    <div class="cv-section">
+      <h2 class="section-title">Professional Experience</h2>
+
+      <div class="two-col">
+        <span class="two-col-year">2018 – 2019</span>
+        <div class="two-col-content">
+          <strong>Law Clerk</strong>
+          <div class="detail">Honorable Justice Uzi Vogelman, Supreme Court of Israel</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <span class="two-col-year">2017 – 2018</span>
+        <div class="two-col-content">
+          <strong>Research Assistant</strong>
+          <div class="detail">Israel Democracy Institute — Proportionality in Public Policy</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <span class="two-col-year">2016 – 2018</span>
+        <div class="two-col-content">
+          <strong>Student Fellow</strong>
+          <div class="detail">Israel Ministry of Justice — Deputy Attorney General, Criminal Division</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <span class="two-col-year">2020</span>
+        <div class="two-col-content">
+          <strong>Admitted Member (inactive)</strong>
+          <div class="detail">Bar Association of Israel</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grants & Awards -->
+    <div class="cv-section">
+      <h2 class="section-title">Research Grants</h2>
+      <div class="award-list">
+        <div class="award-item"><span class="award-year">2025</span><span class="award-name">AI Regulation Grant</span></div>
+        <div class="award-item"><span class="award-year">2024</span><span class="award-name">Shamgar Center Research Grant</span></div>
+        <div class="award-item"><span class="award-year">2021</span><span class="award-name">IRiSS Center for American Democracy, Stanford University</span></div>
+        <div class="award-item"><span class="award-year">2020</span><span class="award-name">Center on Philanthropy and Civil Society (PACS), Stanford University</span></div>
+      </div>
+    </div>
+
+    <div class="cv-section">
+      <h2 class="section-title">Fellowships &amp; Awards</h2>
+      <div class="award-list">
+        <div class="award-item"><span class="award-year">2021–2024</span><span class="award-name">Stanford Interdisciplinary Graduate Fund, Shaper Family Graduate Fellow</span></div>
+        <div class="award-item"><span class="award-year">2020–2024</span><span class="award-name">David Fischman Scholarship, The Jewish Federation of Greater St. Paul</span></div>
+        <div class="award-item"><span class="award-year">2020–2021</span><span class="award-name">Barburger Arens Fund Scholarship, Hebrew University Law School Award for Advanced Legal Studies Abroad</span></div>
+        <div class="award-item"><span class="award-year">2020–2021</span><span class="award-name">Stanford Law School Fellowship</span></div>
+        <div class="award-item"><span class="award-year">2019–2020</span><span class="award-name">Fulbright Master's Fellowship</span></div>
+        <div class="award-item"><span class="award-year">2016–2017</span><span class="award-name">Minerva Human Rights Fellowship, Hebrew University Law School</span></div>
+        <div class="award-item"><span class="award-year">2016</span><span class="award-name">Winner, ICRC Jean-Pictet International Humanitarian Law Competition (Israel Edition)</span></div>
+      </div>
+    </div>
+
+    <!-- Skills -->
+    <div class="cv-section">
+      <h2 class="section-title">Skills &amp; Languages</h2>
+
+      <div class="two-col" style="margin-bottom:0.75rem;">
+        <span class="two-col-year">Languages</span>
+        <div class="two-col-content">English (fluent), Hebrew (native), Arabic (basic), Spanish (basic), German (basic)</div>
+      </div>
+      <div class="two-col">
+        <span class="two-col-year">Programming</span>
+        <div class="two-col-content">Python, R Markdown, Bash, Git, LaTeX</div>
+      </div>
+    </div>
+
+  </div><!-- /.page-wrapper -->
+</main>
+
+<!-- ── Footer ──────────────────────────────────────────────── -->
+<footer>
+  <p>
+    Amit Haim · Faculty of Law, Tel Aviv University ·
+    <a href="mailto:amithaim@tauex.tau.ac.il">amithaim@tauex.tau.ac.il</a>
+  </p>
+  <p style="margin-top:0.4rem;">Last updated: February 2026</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Publications — Amit Haim</title>
+  <meta name="description" content="Full list of publications, conference papers, and working papers by Amit Haim." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖</text></svg>" />
+</head>
+<body>
+
+<!-- ── Navigation ──────────────────────────────────────────── -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">Amit Haim</a>
+    <button class="nav-toggle" aria-label="Toggle menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="publications.html" class="active">Publications</a>
+      <a href="teaching.html">Teaching</a>
+      <a href="cv.html">CV</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Page header ─────────────────────────────────────────── -->
+<header class="page-header">
+  <h1>Publications</h1>
+</header>
+
+<!-- ── Main content ─────────────────────────────────────────── -->
+<main>
+  <div class="page-wrapper">
+
+    <!-- ============================================================
+         HOW TO ADD A PUBLICATION
+         ============================================================
+         Copy one of the <div class="pub-item"> blocks below and:
+           1. Update pub-num (increment the number)
+           2. Update pub-title (use <a href="..."> if there's a link)
+           3. Update pub-authors (<span class="self">Amit Haim</span>
+              wraps your name; other authors are plain text)
+           4. Update pub-venue (journal, year, pages)
+           5. Update badge type:
+              - Journal:          badge-journal
+              - Conference paper: badge-conf
+              - Working paper:    badge-working
+              - Report:           badge-report
+              - Under review:     add badge-review alongside
+           6. Add pub-links if there's a URL (SSRN, DOI, arXiv, etc.)
+         ============================================================ -->
+
+    <section>
+      <div class="pub-filter" id="pub-filter">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="journal">Journal Articles</button>
+        <button class="filter-btn" data-filter="conf">Conference Papers</button>
+        <button class="filter-btn" data-filter="working">Working Papers</button>
+        <button class="filter-btn" data-filter="report">Reports</button>
+      </div>
+
+      <!-- ── JOURNAL ARTICLES ─────────────────────────────── -->
+      <h3 class="pub-category-header" data-category="journal">Journal Articles</h3>
+      <div class="pub-list" id="pub-list">
+
+        <div class="pub-item" data-type="journal">
+          <span class="pub-num">1</span>
+          <div>
+            <div class="pub-title">How Binding Is Administrative Guidance? An Empirical Study of Guidance, Rules, and the Courts Telling Them Apart</div>
+            <div class="pub-authors"><span class="self">Amit Haim</span></div>
+            <div class="pub-venue">22 Journal of Empirical Legal Studies 655 (2025)</div>
+            <div class="pub-badges">
+              <span class="badge badge-journal">Journal Article</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pub-item" data-type="journal">
+          <span class="pub-num">2</span>
+          <div>
+            <div class="pub-title">What Do People Want from Algorithms? Public Perceptions of Algorithms in Government</div>
+            <div class="pub-authors"><span class="self">Amit Haim</span> &amp; Dvir Yogev</div>
+            <div class="pub-venue">49 Law &amp; Human Behavior 263 (2025)</div>
+            <div class="pub-badges">
+              <span class="badge badge-journal">Journal Article</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pub-item" data-type="journal">
+          <span class="pub-num">3</span>
+          <div>
+            <div class="pub-title"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4498470" target="_blank" rel="noopener">The Administrative State and Artificial Intelligence: Towards the Internal Law of Administrative Algorithms</a></div>
+            <div class="pub-authors"><span class="self">Amit Haim</span></div>
+            <div class="pub-venue">14 UC Irvine Law Review 103 (2024)</div>
+            <div class="pub-badges">
+              <span class="badge badge-journal">Journal Article</span>
+            </div>
+            <div class="pub-links">
+              <a class="pub-link" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4498470" target="_blank" rel="noopener">SSRN ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="pub-item" data-type="journal">
+          <span class="pub-num">4</span>
+          <div>
+            <div class="pub-title"><a href="https://www.annualreviews.org/doi/abs/10.1146/annurev-lawsocsci-120522-091626" target="_blank" rel="noopener">Regulating Government AI and the Challenge of Sociotechnical Design</a></div>
+            <div class="pub-authors">David Freeman Engstrom &amp; <span class="self">Amit Haim</span></div>
+            <div class="pub-venue">19 Annual Review of Law and Social Sciences 277 (2023)</div>
+            <div class="pub-badges">
+              <span class="badge badge-journal">Journal Article</span>
+            </div>
+            <div class="pub-links">
+              <a class="pub-link" href="https://www.annualreviews.org/doi/abs/10.1146/annurev-lawsocsci-120522-091626" target="_blank" rel="noopener">Publisher ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="pub-item" data-type="journal">
+          <span class="pub-num">5</span>
+          <div>
+            <div class="pub-title"><a href="https://scholarship.law.uci.edu/ucilr/vol12/iss2/20/" target="_blank" rel="noopener">Progressive Algorithms</a></div>
+            <div class="pub-authors"><span class="self">Amit Haim</span> &amp; Itay Ravid</div>
+            <div class="pub-venue">12 UC Irvine Law Review 527 (2022)</div>
+            <div class="pub-badges">
+              <span class="badge badge-journal">Journal Article</span>
+            </div>
+            <div class="pub-links">
+              <a class="pub-link" href="https://scholarship.law.uci.edu/ucilr/vol12/iss2/20/" target="_blank" rel="noopener">Publisher ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── CONFERENCE PAPERS ────────────────────────── -->
+        <h3 class="pub-category-header" data-category="conf">Conference Papers</h3>
+
+        <div class="pub-item" data-type="conf">
+          <span class="pub-num">6</span>
+          <div>
+            <div class="pub-title">Image Analysis Approach to Trademark Congestion and Depletion</div>
+            <div class="pub-authors">Aniket Kesari &amp; <span class="self">Amit Haim</span></div>
+            <div class="pub-venue">Proceedings of the 19th International Conference on Artificial Intelligence &amp; Law, Association for Computing Machinery (2023)</div>
+            <div class="pub-badges">
+              <span class="badge badge-conf">Conference Paper</span>
+              <span class="badge badge-conf" style="font-size:0.68rem;">Peer Reviewed · ACM</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pub-item" data-type="conf">
+          <span class="pub-num">7</span>
+          <div>
+            <div class="pub-title">Binding Language in Administrative Guidance Documents</div>
+            <div class="pub-authors"><span class="self">Amit Haim</span></div>
+            <div class="pub-venue">Proceedings of the 19th International Conference on Artificial Intelligence &amp; Law, Association for Computing Machinery (2023)</div>
+            <div class="pub-badges">
+              <span class="badge badge-conf">Conference Paper</span>
+              <span class="badge badge-conf" style="font-size:0.68rem;">Peer Reviewed · ACM</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── REPORTS ──────────────────────────────────── -->
+        <h3 class="pub-category-header" data-category="report">Reports &amp; Other Publications</h3>
+
+        <div class="pub-item" data-type="report">
+          <span class="pub-num">8</span>
+          <div>
+            <div class="pub-title"><a href="https://www.acus.gov/document/government-algorithm-artificial-intelligence-federal-administrative-agencies" target="_blank" rel="noopener">Hearing Rights and Algorithmic Governance</a></div>
+            <div class="pub-authors">David Freeman Engstrom, <span class="self">Amit Haim</span> &amp; Daniel E. Ho</div>
+            <div class="pub-venue">In <em>Government by Algorithm: AI in Federal Administrative Agencies</em> 82 (2020). Report submitted to the Administrative Conference of the United States.</div>
+            <div class="pub-badges">
+              <span class="badge badge-report">Report</span>
+            </div>
+            <div class="pub-links">
+              <a class="pub-link" href="https://www.acus.gov/document/government-algorithm-artificial-intelligence-federal-administrative-agencies" target="_blank" rel="noopener">ACUS ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="pub-item" data-type="report">
+          <span class="pub-num">9</span>
+          <div>
+            <div class="pub-title">What is Artificial Intelligence? Towards a Unified Definition in Law and Regulation in Israel</div>
+            <div class="pub-authors"><span class="self">Amit Haim</span></div>
+            <div class="pub-venue">Report (Hebrew)</div>
+            <div class="pub-badges">
+              <span class="badge badge-report">Report</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── WORKING PAPERS ───────────────────────────── -->
+        <h3 class="pub-category-header" data-category="working">Working Papers</h3>
+
+        <div class="pub-item" data-type="working">
+          <span class="pub-num">10</span>
+          <div>
+            <div class="pub-title">Hybrid Discretion</div>
+            <div class="pub-authors"><span class="self">Amit Haim</span></div>
+            <div class="pub-venue"><em>Theoretical Inquiries in Law</em> (expected 2026)</div>
+            <div class="pub-badges">
+              <span class="badge badge-working">Working Paper</span>
+              <span class="badge badge-review">Forthcoming</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pub-item" data-type="working">
+          <span class="pub-num">11</span>
+          <div>
+            <div class="pub-title">Implementing Predictive Algorithms in the Frontlines of the Administrative State: Empirical Evidence from Child Protection Screening</div>
+            <div class="pub-authors"><span class="self">Amit Haim</span> &amp; Rhema Vaithianathan</div>
+            <div class="pub-venue">Under review</div>
+            <div class="pub-badges">
+              <span class="badge badge-working">Working Paper</span>
+              <span class="badge badge-review">Under Review</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pub-item" data-type="working">
+          <span class="pub-num">12</span>
+          <div>
+            <div class="pub-title"><a href="https://arxiv.org/abs/2402.14875" target="_blank" rel="noopener">What's in a Name? Auditing Large Language Models for Race and Gender Bias</a></div>
+            <div class="pub-authors"><span class="self">Amit Haim</span>, Alejandro Salinas &amp; Julian Nyarko</div>
+            <div class="pub-venue">arXiv:2402.14875 (2024). Under review.</div>
+            <div class="pub-badges">
+              <span class="badge badge-working">Working Paper</span>
+              <span class="badge badge-review">Under Review</span>
+            </div>
+            <div class="pub-links">
+              <a class="pub-link" href="https://arxiv.org/abs/2402.14875" target="_blank" rel="noopener">arXiv ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="pub-item" data-type="working">
+          <span class="pub-num">13</span>
+          <div>
+            <div class="pub-title">Designing Better Doors: Large Language Models for Legal Aid Triage</div>
+            <div class="pub-authors"><span class="self">Amit Haim</span> &amp; Christoph Engel</div>
+            <div class="pub-venue">Working draft (available upon request)</div>
+            <div class="pub-badges">
+              <span class="badge badge-working">Working Paper</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pub-item" data-type="working">
+          <span class="pub-num">14</span>
+          <div>
+            <div class="pub-title">In this House we Believe in… Empirical Evidence? Power and Knowledge Dynamics in Congressional Hearings</div>
+            <div class="pub-authors"><span class="self">Amit Haim</span> &amp; Netta Barak-Corren</div>
+            <div class="pub-venue">Working draft</div>
+            <div class="pub-badges">
+              <span class="badge badge-working">Working Paper</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pub-item" data-type="working">
+          <span class="pub-num">15</span>
+          <div>
+            <div class="pub-title">Reasoning and Reason-Giving in AI and Law</div>
+            <div class="pub-authors"><span class="self">Amit Haim</span> &amp; Aniket Kesari</div>
+            <div class="pub-venue">Working draft</div>
+            <div class="pub-badges">
+              <span class="badge badge-working">Working Paper</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pub-item" data-type="working">
+          <span class="pub-num">16</span>
+          <div>
+            <div class="pub-title">Discretion and Automation in the Frontlines of the Administrative State</div>
+            <div class="pub-authors"><span class="self">Amit Haim</span></div>
+            <div class="pub-venue">Working draft (available upon request)</div>
+            <div class="pub-badges">
+              <span class="badge badge-working">Working Paper</span>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /#pub-list -->
+    </section>
+
+  </div><!-- /.page-wrapper -->
+</main>
+
+<!-- ── Footer ──────────────────────────────────────────────── -->
+<footer>
+  <p>
+    Amit Haim · Faculty of Law, Tel Aviv University ·
+    <a href="mailto:amithaim@tauex.tau.ac.il">amithaim@tauex.tau.ac.il</a>
+  </p>
+  <p style="margin-top:0.4rem;">Last updated: February 2026</p>
+</footer>
+
+<script>
+  // Filter buttons
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.pub-item').forEach(item => {
+        if (filter === 'all' || item.dataset.type === filter) {
+          item.style.display = '';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+
+      // Show/hide category headers
+      document.querySelectorAll('.pub-category-header').forEach(header => {
+        const category = header.dataset.category;
+        if (filter === 'all' || filter === category) {
+          header.style.display = '';
+        } else {
+          header.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
