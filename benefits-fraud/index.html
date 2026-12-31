@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Benefits fraud detection</title>
-<meta name="claude:search" content="An interactive classroom explainer about using machine learning to detect fraud in public benefits. A grid of 100 small human silhouettes changes colour as the reader scrolls, then the reader picks data sources, sets how aggressively the model flags people, and designs a human review by choosing what to optimize. It shows true and false positives and negatives. In English and Hebrew, white page with red and pale teal. Also called a trade-off simulator, confusion matrix demo or threshold demo.">
+<meta name="claude:search" content="An interactive classroom explainer about using machine learning to detect fraud in public benefits. A grid of 100 small human silhouettes changes colour as the reader scrolls, then the reader picks data sources, sets how aggressively the model flags people, and designs a human review by choosing what to prioritize. It shows true and false positives and negatives. In English and Hebrew, white page with red and pale teal. Also called a trade-off simulator, confusion matrix demo or threshold demo.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans:400,500,700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&family=Roboto:wght@300;400;500;700&display=swap">
@@ -229,13 +229,13 @@ html[dir=rtl] .slide input{background:linear-gradient(to left,var(--flag) var(--
       <h2><span class="en">Adding human review</span><span class="he">הוספת בקרה אנושית</span></h2>
       <div class="en">
         <p>So far the model decided alone. Now a claims officer can read a file and change the decision before anyone is investigated. A dot <i class="dot" aria-hidden="true"></i> marks each decision that a person changed.</p>
-        <p>Review can make the results better. It can also change nothing, if the officer simply follows the score. And it can make them worse, if the officer is rushed and guesses.</p>
-        <p>It always takes time. While claimants wait, they may not be paid. And someone has to read their private file.</p>
+        <p>Review can make the results better. It can also change nothing, if the officer simply adopts the algorithm's recommendations. And it can make them worse, if the officer guesses or makes a mistake.</p>
+        <p>In any case, human review always takes more time. While claimants wait, they may not be paid.</p>
       </div>
       <div class="he">
         <p>עד כה המודל החליט לבדו. עכשיו פקיד תביעות יכול לקרוא תיק ולשנות את ההחלטה לפני שנפתחת חקירה. נקודה <i class="dot" aria-hidden="true"></i> מסמנת כל החלטה שאדם שינה.</p>
-        <p>בקרה אנושית יכולה לשפר את התוצאות. היא יכולה גם לא לשנות דבר, אם הפקיד פשוט הולך אחרי הציון. והיא יכולה להרע אותן, אם הפקיד ממהר ומנחש.</p>
-        <p>היא תמיד דורשת זמן. בזמן ההמתנה ייתכן שהקצבה לא תשולם. וגם: מישהו צריך לקרוא את התיק הפרטי של תובעי הקצבה.</p>
+        <p>בקרה אנושית יכולה לשפר את התוצאות. היא יכולה גם לא לשנות דבר, אם הפקיד פשוט מאמץ את המלצות האלגוריתם. והיא יכולה להרע אותן, אם הפקיד מנחש או טועה.</p>
+        <p>בכל מקרה, בקרה אנושית תמיד דורשת עוד זמן. במהלך ההמתנה ייתכן שהקצבה לא תשולם.</p>
       </div>
     </section>
 
@@ -259,9 +259,9 @@ html[dir=rtl] .slide input{background:linear-gradient(to left,var(--flag) var(--
 </style>
     <section id="review">
       <h2><span class="en">Design the human review</span><span class="he">עצבו את הבקרה האנושית</span></h2>
-      <p class="en">This uses the data sources and aggressiveness that you chose. Decide what you are optimizing first, then build a review that delivers it.</p>
-      <p class="he">השלב הזה מתבסס על מקורות המידע ועל האגרסיביות שבחרתם. החליטו קודם מה אתם רוצים למטב, ואז בנו בקרה שתשיג זאת.</p>
-      <label class="ask" for="goal"><span class="en">We are optimizing for</span><span class="he">אנחנו ממטבים את</span><select id="goal"></select></label>
+      <p class="en">This uses the data sources and aggressiveness that you chose. Decide what you want to prioritize first, then build a review that delivers it.</p>
+      <p class="he">השלב הזה מתבסס על מקורות המידע ועל האגרסיביות שבחרתם. החליטו קודם מה אתם רוצים לתעדף, ואז בנו בקרה שתשיג זאת.</p>
+      <label class="ask" for="goal"><span class="en">We prioritize</span><span class="he">אנחנו מעדיפים</span><select id="goal"></select></label>
       <label class="ask" for="cost"><span class="en">In return, we accept a worse result on</span><span class="he">ובתמורה, מוכנים להתפשר על</span><select id="cost"></select></label>
       <fieldset class="pickone" id="f-who"></fieldset>
       <fieldset class="pickone row" id="f-min"></fieldset>
@@ -379,10 +379,9 @@ const GOALS=[
  {id:'fp',up:0,en:'Fewest innocent people investigated',he:'כמה שפחות חקירות של חפים מפשע',row:['Innocent people investigated','חפים מפשע שנחקרים']},
  {id:'tp',up:1,en:'Most fraud caught',he:'כמה שיותר הונאות שנתפסות',row:['Frauds caught, of 10','הונאות שנתפסו, מתוך 10']},
  {id:'days',up:0,en:'Fastest decisions',he:'החלטות מהירות',row:['Working days to finish the review','ימי עבודה עד לסיום הבקרה']},
- {id:'read',up:0,en:'Fewest private files read',he:'קריאה של כמה שפחות תיקים פרטיים',row:['Private files read by a person','תיקים פרטיים שאדם קורא']},
  {id:'blind',up:0,en:'Nobody investigated without a human decision',he:'שאיש לא ייחקר ללא החלטה של אדם',row:['Investigated with no human check','נחקרים ללא בדיקה של אדם']}];
 const ASK={
- who:{en:'Whose file does a person read?',he:'את התיקים של מי קורא אדם?',opts:[['none','Nobody. The model decides','של אף אחד. המודל מחליט'],['flagged','People the model flagged','של מי שהמודל סימן'],['close','Flagged people and close calls','של מי שסומנו ושל המקרים הגבוליים'],['all','Everyone','של כולם']]},
+ who:{en:'Whose files does the claims officer read?',he:'את התיקים של מי קורא הפקיד?',opts:[['none','Nobody. The model decides','של אף אחד. המודל מחליט'],['flagged','People the model flagged','של מי שהמודל סימן'],['close','Flagged people and close calls','של מי שסומנו ושל המקרים הגבוליים'],['all','Everyone','של כולם']]},
  min:{en:'How long does each file get?',he:'כמה זמן מוקדש לכל תיק?',opts:[[5,'5 minutes','5 דקות'],[30,'30 minutes','30 דקות'],[120,'2 hours','שעתיים']]},
  see:{en:'Does the reviewer see the model\u2019s score?',he:'האם הבודק רואה את הציון של המודל?',opts:[['shown','Yes, before deciding','כן, לפני ההחלטה'],['hidden','No','לא']]}};
 
@@ -481,7 +480,7 @@ for(const k of ['goal','cost'])$(k).addEventListener('change',e=>{my.rev[k]=e.ta
 const say=(id,v,c)=>id!=='days'?String(v):v===0?tr('Same day','באותו יום'):String(v);
 function verdict(a,b){ // a: the model alone, b: with the review
   const v=my.rev,move=g=>b[g.id]===a[g.id]?0:(b[g.id]>a[g.id])===!!g.up?1:-1,by=id=>GOALS.find(g=>g.id===id),low=g=>tr(...g.row);
-  if(!v.goal)return tr('Choose what you are optimizing for.','בחרו מה אתם רוצים למטב.');
+  if(!v.goal)return tr('Choose what you want to prioritize.','בחרו מה אתם רוצים לתעדף.');
   const g=by(v.goal),m=move(g),out=[];
   out.push(v.who==='none'?tr('No one reviews yet, so nothing has changed.','עדיין אין בקרה אנושית, ולכן דבר לא השתנה.')
     :m>0?tr('Your priority improved.','היעד שלכם השתפר.'):m<0?tr('Your priority got worse.','היעד שלכם הורע.'):tr('Your priority did not change.','היעד שלכם לא השתנה.'));
@@ -519,7 +518,7 @@ function sync(){
 }
 function reviewText(){
   const v=my.rev,t=100-my.aggr,a=results(my.src,t,null),b=results(my.src,t,v),g=GOALS.find(x=>x.id===v.goal),k=GOALS.find(x=>x.id===v.cost),opt=q=>ASK[q].opts.find(o=>o[0]===v[q])[1+L()],un=tr('not chosen','לא נבחר');
-  return tr('Human review','בקרה אנושית')+'\n'+tr('We optimize for: ','מה אנחנו ממטבים: ')+(g?tr(g.en,g.he):un)+'\n'+tr('We accept a worse result on: ','אנחנו מוכנים להתפשר על: ')+(k?tr(...k.row):un)+'\n'
+  return tr('Human review','בקרה אנושית')+'\n'+tr('We prioritize: ','אנחנו מעדיפים: ')+(g?tr(g.en,g.he):un)+'\n'+tr('We accept a worse result on: ','אנחנו מוכנים להתפשר על: ')+(k?tr(...k.row):un)+'\n'
    +['who',...(v.who==='none'?[]:['min','see'])].map(q=>tr(ASK[q].en,ASK[q].he)+' '+opt(q)).join('\n')+'\n'+tr('Model alone, then with review:','המודל לבדו, ואז עם בקרה:')+'\n'
    +GOALS.map(x=>`- ${tr(...x.row)}: ${say(x.id,a[x.id])} → ${say(x.id,b[x.id])}`).join('\n')+'\n';
 }
