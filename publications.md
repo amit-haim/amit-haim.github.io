@@ -84,7 +84,7 @@ Itay Ravid & <strong>Amit Haim</strong> <br />
 <p><strong>What is Artificial Intelligence? Towards a Definition in Law and Regulation in Israel</strong><br />
 <strong>Amit Haim</strong> <br />
 <em>Policy report (2026) (in Hebrew)</em>    <br />
-</p>
+<a href="https://knaip.sites.tau.ac.il/projects/ai-definition" target="_blank">[report]</a> </p>
 
 <p><strong>What's in a Name? Auditing Large Language Models for Race and Gender Bias</strong><br />
 Alejandro Salinas, <strong>Amit Haim</strong> & Julian Nyarko <br />
