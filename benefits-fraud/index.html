@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Benefits fraud detection</title>
-<meta name="claude:search" content="An interactive classroom explainer about using machine learning to detect fraud in public benefits. A grid of 100 small human silhouettes changes colour as the reader scrolls, then the reader picks data sources and sets how aggressively the model flags people. It shows true and false positives and negatives. In English and Hebrew, white page with red and pale teal. Also called a trade-off simulator, confusion matrix demo or threshold demo.">
+<meta name="claude:search" content="An interactive classroom explainer about using machine learning to detect fraud in public benefits. A grid of 100 small human silhouettes changes colour as the reader scrolls, then the reader picks data sources, sets how aggressively the model flags people, and designs a human review by choosing what to optimize. It shows true and false positives and negatives. In English and Hebrew, white page with red and pale teal. Also called a trade-off simulator, confusion matrix demo or threshold demo.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans:400,500,700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&family=Roboto:wght@300;400;500;700&display=swap">
@@ -58,6 +58,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);gap:clamp
 #grid rect{fill:#fff;transition:fill .3s}
 #grid text{font-family:WeePeople;text-anchor:middle;fill:#aaadb0;stroke:transparent;stroke-width:.9;transition:fill .3s;pointer-events:none}
 #grid.live g.p{cursor:pointer}
+#grid .hum{fill:var(--edge);stroke:#fff;stroke-width:1.2;opacity:0;pointer-events:none}#grid .hum.see{opacity:1}
 #grid .pick rect{stroke:var(--edge);stroke-width:2.5}
 .under{max-width:min(530px,calc(100svh - 210px));margin:8px auto 0;font-size:14px;line-height:1.35;color:var(--soft)}
 .stat{height:64px}.key,.tally{display:none}
@@ -221,6 +222,53 @@ html[dir=rtl] .slide input{background:linear-gradient(to left,var(--flag) var(--
       </div>
       <p id="rule"></p>
       <p id="result" role="status"></p>
+      <p><a href="#review"><span class="en">Next: add human review ↓</span><span class="he">בשלב הבא: בקרה אנושית ↓</span></a></p>
+    </section>
+
+    <section>
+      <h2><span class="en">Adding human review</span><span class="he">הוספת בקרה אנושית</span></h2>
+      <div class="en">
+        <p>So far the model decided alone. Now a claims officer can read a file and change the decision before anyone is investigated. A dot <i class="dot" aria-hidden="true"></i> marks each decision that a person changed.</p>
+        <p>Review can make the results better. It can also change nothing, if the officer simply follows the score. And it can make them worse, if the officer is rushed and guesses.</p>
+        <p>It always takes time. While claimants wait, they may not be paid. And someone has to read their private file.</p>
+      </div>
+      <div class="he">
+        <p>עד כה המודל החליט לבדו. עכשיו פקיד תביעות יכול לקרוא תיק ולשנות את ההחלטה לפני שנפתחת חקירה. נקודה <i class="dot" aria-hidden="true"></i> מסמנת כל החלטה שאדם שינה.</p>
+        <p>בקרה אנושית יכולה לשפר את התוצאות. היא יכולה גם לא לשנות דבר, אם הפקיד פשוט הולך אחרי הציון. והיא יכולה להרע אותן, אם הפקיד ממהר ומנחש.</p>
+        <p>היא תמיד דורשת זמן. בזמן ההמתנה ייתכן שהקצבה לא תשולם. וגם: מישהו צריך לקרוא את התיק הפרטי של תובעי הקצבה.</p>
+      </div>
+    </section>
+
+<style>
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--edge);vertical-align:middle}
+.pickone{border:0;margin:18px 0 0;padding:0}
+.pickone legend{font-weight:500;padding:0;margin-bottom:4px}
+.pickone label{display:flex;gap:12px;align-items:center;min-height:38px;cursor:pointer}
+.pickone input{width:20px;height:20px;margin:0;flex:none;accent-color:#c5362f}
+.row{display:flex;flex-wrap:wrap;gap:0 20px}.row legend{float:inline-start;width:100%}
+.pickone:disabled{opacity:.45}.pickone:disabled label{cursor:default}
+.ask{display:block;font-weight:500;margin-top:18px}
+.ask select{display:block;width:100%;min-height:46px;margin-top:6px;padding:0 10px;font:16px Roboto,Heebo,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--soft);border-radius:4px}
+#board{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px;line-height:1.35}
+#board th,#board td{text-align:start;padding:8px 0;padding-inline-end:10px;border-bottom:1px solid var(--line);vertical-align:top;font-weight:400}
+#board thead th{color:var(--soft);font-size:14px}
+#board td{white-space:nowrap;font-size:17px;color:#202124}
+#board td small{display:block;font-size:13px;color:var(--soft)}#board td small.bad{color:#b3261e}#board td small.good{color:#1e6b45}
+#board mark{display:table;background:var(--clear);color:#202124;font-size:13px;padding:1px 7px;margin-top:3px}#board mark.cost{background:#fbd9d9}
+#verdict{color:#202124}
+</style>
+    <section id="review">
+      <h2><span class="en">Design the human review</span><span class="he">עצבו את הבקרה האנושית</span></h2>
+      <p class="en">This uses the data sources and aggressiveness that you chose. Decide what you are optimizing first, then build a review that delivers it.</p>
+      <p class="he">השלב הזה מתבסס על מקורות המידע ועל האגרסיביות שבחרתם. החליטו קודם מה אתם רוצים למטב, ואז בנו בקרה שתשיג זאת.</p>
+      <label class="ask" for="goal"><span class="en">We are optimizing for</span><span class="he">אנחנו ממטבים את</span><select id="goal"></select></label>
+      <label class="ask" for="cost"><span class="en">In return, we accept a worse result on</span><span class="he">ובתמורה, מוכנים להתפשר על</span><select id="cost"></select></label>
+      <fieldset class="pickone" id="f-who"></fieldset>
+      <fieldset class="pickone row" id="f-min"></fieldset>
+      <fieldset class="pickone row" id="f-see"></fieldset>
+      <p id="skill"></p>
+      <table id="board"><thead></thead><tbody></tbody></table>
+      <p id="verdict" role="status"></p>
       <div class="do">
         <button id="copy" type="button"><span class="en">Copy our design</span><span class="he">העתקת העיצוב שלנו</span></button>
         <button id="reset" type="button"><span class="en">Start over</span><span class="he">התחלה מחדש</span></button>
@@ -244,11 +292,13 @@ footer>div{margin-top:18px;max-width:72ch}
       <p>The 100 claimants, their scores, their stories and the contribution of each data source are invented for teaching. They do not describe a real system.</p>
       <p>The rate of 10 in 100 is an assumption, chosen so that the grid is easy to read. Real rates are hard to measure and are often lower. For Great Britain, the government estimates that about 2.2% of benefit spending in 2025–26 was overpaid because of fraud (<a href="https://www.gov.uk/government/statistics/fraud-and-error-in-the-benefit-system-financial-year-ending-fye-2026-estimates/fraud-and-error-in-the-benefit-system-financial-year-ending-fye-2026-estimates">Department for Work and Pensions, 2026</a>). That is a share of money, not of people.</p>
       <p>Each person has a risk score from 0 to 100. Every added source moves the scores of the two groups further apart, so more data never makes this model worse. Real data can be wrong, out of date or biased, and can make a model worse.</p>
+      <p>The effect of human review is invented too. More time makes a reviewer better. Seeing the score makes a reviewer follow the model more. One reviewer works six hours a day on these files, and a close call is a score up to 10 points under the line.</p>
     </div>
     <div class="he">
       <p>100 תובעי הקצבה, הציונים, הסיפורים והתרומה של כל מקור מידע הומצאו לצורכי הוראה. הם אינם מתארים מערכת אמיתית.</p>
       <p>השיעור של 10 מתוך 100 הוא הנחה, שנבחרה כדי שיהיה קל לקרוא את הלוח. קשה למדוד את השיעור האמיתי, ולעיתים קרובות הוא נמוך יותר. בבריטניה הממשלה מעריכה שכ-2.2% מההוצאה על קצבאות בשנת 2025–26 שולמו ביתר בגלל הונאה (<a href="https://www.gov.uk/government/statistics/fraud-and-error-in-the-benefit-system-financial-year-ending-fye-2026-estimates/fraud-and-error-in-the-benefit-system-financial-year-ending-fye-2026-estimates">משרד העבודה והפנסיות הבריטי, 2026</a>). זהו שיעור מתוך הכסף, לא מתוך האנשים.</p>
       <p>לכל אדם יש ציון סיכון בין 0 ל-100. כל מקור נוסף מרחיק בין הציונים של שתי הקבוצות, ולכן נתונים נוספים לעולם אינם מרעים את המודל כאן. במציאות נתונים עלולים להיות שגויים, מיושנים או מוטים, ולהרע את המודל.</p>
+      <p>גם ההשפעה של הבקרה האנושית הומצאה. ככל שיש יותר זמן, הבודק טוב יותר. בודק שרואה את הציון נוטה ללכת אחרי המודל. בודק אחד עובד על התיקים האלה שש שעות ביום, ומקרה גבולי הוא ציון שנמוך מהסף בעד 10 נקודות.</p>
     </div>
   </details>
   <div class="en">Based on <a href="https://tradeoff.responsibly.ai/">Child Maltreatment Hotline</a> by Teach Responsible AI Together, which was adapted from <a href="https://pair.withgoogle.com/explorables/">PAIR's AI Explorables</a>, made by Adam Pearce (Apache License 2.0). Silhouettes from ProPublica's <a href="https://github.com/propublica/weepeople">Wee People</a>, illustrated by Alberto Cairo (CC BY-NC-ND 3.0 US).</div>
@@ -286,7 +336,7 @@ const SOURCES=[
 const FORM_WHY=['Misread one question on the claim form.','שאלה אחת בטופס התביעה הובנה לא נכון.'];
 const MISSED=[['Reported living alone, but lives with a partner. Nothing the model used shows it.','דיווח על מגורים לבד, אף שיש בן זוג בבית. דבר בנתוני המודל אינו מראה זאת.'],['Works for cash and did not report it.','עבודה במזומן שלא דווחה.'],['Gave a false address. The score stayed just under the line.','נמסרה כתובת כוזבת. הציון נותר מתחת לסף.']];
 const CAUGHT=[['Did not report a full-time job.','עבודה במשרה מלאה שלא דווחה.'],['Kept collecting the benefit of a relative who had died.','המשך קבלת קצבה של קרוב משפחה שנפטר.'],['Hid a second home and the rent from it.','הסתרה של דירה שנייה ושל דמי השכירות ממנה.']];
-const PAID=['Paid on time, with no investigation.','הקצבה שולמה בזמן, ללא חקירה.'];
+const PAID=['Paid, with no investigation.','הקצבה שולמה, ללא חקירה.'];
 const BASE=.5, SPREAD=16;           // separation from the claim form alone; spread of scores inside a group
 const START={src:['history','tax'],aggr:50};
 
@@ -306,11 +356,42 @@ const isFlagged=(p,src,line)=>score(p,src)>=line;   // line 0 flags everyone, li
 const count=(src,line)=>{const c={tp:0,fp:0,fn:0,tn:0};
   for(const p of people)c[isFlagged(p,src,line)?(p.fraud?'tp':'fp'):(p.fraud?'fn':'tn')]++;return c};
 
+// ---------- Human review (all invented) ----------
+// fix: share of the model's mistakes that the reviewer corrects. spoil: share of its right decisions that the reviewer wrongly changes.
+const SKILL={shown:{5:{fix:.02,spoil:0},30:{fix:.35,spoil:.05},120:{fix:.6,spoil:.03}},hidden:{5:{fix:.45,spoil:.35},30:{fix:.6,spoil:.15},120:{fix:.8,spoil:.05}}};
+const HOURS_A_DAY=6, CLOSE=10;       // one reviewer's working day; how many points under the line count as a close call
+const NO_REVIEW={who:'none',min:30,see:'shown',goal:'',cost:''},DEMO={who:'flagged',min:30,see:'shown'};
+people.forEach((p,i)=>{const k=(p.fraud?i:i-10)+1;p.u=(k*.6180339887)%1});   // fixed for each person, evenly spread
+function decide(p,src,line,rev){
+  const model=isFlagged(p,src,line);
+  if(!rev||rev.who==='none')return {model,on:model,read:false};
+  const read=rev.who==='all'||model||(rev.who==='close'&&score(p,src)>=line-CLOSE);
+  const k=SKILL[rev.see][rev.min],flip=read&&p.u<(model===p.fraud?k.spoil:k.fix);
+  return {model,on:flip?!model:model,read};
+}
+function results(src,line,rev){
+  const c={tp:0,fp:0,fn:0,tn:0,read:0,blind:0};
+  for(const p of people){const d=decide(p,src,line,rev);c[d.on?(p.fraud?'tp':'fp'):(p.fraud?'fn':'tn')]++;if(d.read)c.read++;else if(d.on)c.blind++}
+  c.right=c.tp+c.tn;c.hours=c.read*(rev?rev.min:0)/60;c.days=Math.ceil(c.hours/HOURS_A_DAY);return c;
+}
+const GOALS=[
+ {id:'right',up:1,en:'Most right decisions overall',he:'כמה שיותר החלטות נכונות',row:['Right decisions, of 100','החלטות נכונות, מתוך 100']},
+ {id:'fp',up:0,en:'Fewest innocent people investigated',he:'כמה שפחות חקירות של חפים מפשע',row:['Innocent people investigated','חפים מפשע שנחקרים']},
+ {id:'tp',up:1,en:'Most fraud caught',he:'כמה שיותר הונאות שנתפסות',row:['Frauds caught, of 10','הונאות שנתפסו, מתוך 10']},
+ {id:'days',up:0,en:'Fastest decisions',he:'החלטות מהירות',row:['Working days to finish the review','ימי עבודה עד לסיום הבקרה']},
+ {id:'read',up:0,en:'Fewest private files read',he:'קריאה של כמה שפחות תיקים פרטיים',row:['Private files read by a person','תיקים פרטיים שאדם קורא']},
+ {id:'blind',up:0,en:'Nobody investigated without a human decision',he:'שאיש לא ייחקר ללא החלטה של אדם',row:['Investigated with no human check','נחקרים ללא בדיקה של אדם']}];
+const ASK={
+ who:{en:'Whose file does a person read?',he:'את התיקים של מי קורא אדם?',opts:[['none','Nobody. The model decides','של אף אחד. המודל מחליט'],['flagged','People the model flagged','של מי שהמודל סימן'],['close','Flagged people and close calls','של מי שסומנו ושל המקרים הגבוליים'],['all','Everyone','של כולם']]},
+ min:{en:'How long does each file get?',he:'כמה זמן מוקדש לכל תיק?',opts:[[5,'5 minutes','5 דקות'],[30,'30 minutes','30 דקות'],[120,'2 hours','שעתיים']]},
+ see:{en:'Does the reviewer see the model\u2019s score?',he:'האם הבודק רואה את הציון של המודל?',opts:[['shown','Yes, before deciding','כן, לפני ההחלטה'],['hidden','No','לא']]}};
+
 // ---------- State ----------
 const $=id=>document.getElementById(id),L=()=>document.documentElement.lang==='he'?1:0,tr=(e,h)=>L()?h:e;
-let my={src:[...START.src],aggr:START.aggr},step=0,line=50,picked=null,raf=0;
-const STEPS=[{},{truth:1},{truth:1,perfect:1},{truth:1,aggr:50,src:START.src},{truth:1,aggr:70,src:START.src,tally:1},{truth:1,aggr:35,src:START.src,tally:1},{truth:1,aggr:50,mine:1,tally:1},{truth:1,mine:1,tally:1}];
+let my={src:[...START.src],aggr:START.aggr,rev:{...NO_REVIEW}},step=0,line=50,picked=null,raf=0;
+const STEPS=[{},{truth:1},{truth:1,perfect:1},{truth:1,aggr:50,src:START.src},{truth:1,aggr:70,src:START.src,tally:1},{truth:1,aggr:35,src:START.src,tally:1},{truth:1,aggr:50,mine:1,tally:1},{truth:1,mine:1,tally:1},{truth:1,mine:1,tally:1,rev:DEMO},{truth:1,mine:1,tally:1,review:1}];
 const srcNow=()=>STEPS[step].mine?my.src:START.src;
+const revNow=()=>STEPS[step].review?my.rev:STEPS[step].rev;
 const lineNow=()=>100-(STEPS[step].aggr??my.aggr);
 
 // ---------- Grid ----------
@@ -319,16 +400,17 @@ for(const p of people){
   const g=document.createElementNS(NS,'g'),r=document.createElementNS(NS,'rect'),t=document.createElementNS(NS,'text');
   g.setAttribute('class','p');r.setAttribute('width',S-1);r.setAttribute('height',S-1);
   t.setAttribute('x',S/2);t.setAttribute('y',S/2+12);t.setAttribute('font-size',34);t.textContent=p.glyph;t.setAttribute('aria-hidden','true');
-  g.append(r,t);svg.append(g);p.g=g;p.r=r;p.t=t;g.addEventListener('click',()=>pick(p));
+  const m=document.createElementNS(NS,'circle');m.setAttribute('cx',S-8);m.setAttribute('cy',7);m.setAttribute('r',4.5);m.setAttribute('class','hum');
+  g.append(r,t,m);svg.append(g);p.g=g;p.m=m;p.r=r;p.t=t;g.addEventListener('click',()=>pick(p));
 }
 function place(){for(const p of people){const c=L()?9-p.col:p.col,gap=L()?(p.col?0:12):(p.col?12:0);
   p.g.setAttribute('transform',`translate(${c*S+gap},${p.row*S})`)}}
 const css=n=>`var(--${n})`;
 function paint(){
-  const s=STEPS[step],src=srcNow(),pred=s.perfect||s.src||s.mine;
+  const s=STEPS[step],src=srcNow(),rev=revNow(),pred=s.perfect||s.src||s.mine;
   for(const p of people){
-    const on=s.perfect?p.fraud:isFlagged(p,src,line);
-    p.on=on;
+    const d=decide(p,src,line,rev),on=s.perfect?p.fraud:d.on;
+    p.m.classList.toggle('see',!!rev&&d.on!==d.model);
     p.r.style.fill=pred?css(on?'flag':'clear'):'#fff';
     p.t.style.fill=s.truth?css(p.fraud?'fraud':'none'):'#aaadb0';
     p.t.style.stroke=pred&&on!==p.fraud?css('edge'):'transparent';
@@ -338,7 +420,7 @@ function paint(){
   $('key').classList.toggle('see',!s.tally&&step>0);
   $('key-pred').hidden=!pred;
   $('tally').classList.toggle('see',!!s.tally);
-  const c=count(src,line);for(const k in c)$(k).textContent=c[k];
+  const c=results(src,line,rev);for(const k of ['tp','fp','fn','tn'])$(k).textContent=c[k];
 }
 function go(target){ // sweep the line to its new place
   cancelAnimationFrame(raf);
@@ -354,7 +436,7 @@ function file(){
   const box=$('file');
   if(step<3){box.textContent='';return}
   if(!picked){box.textContent=tr('Tap a person to open their (invented) file.','הקישו על אדם כדי לפתוח את התיק שלו (המומצא).');return}
-  const p=picked,src=srcNow(),end=lineNow(),on=isFlagged(p,src,end),i=people.indexOf(p),used=SOURCES.filter(x=>src.includes(x.id));
+  const p=picked,src=srcNow(),end=lineNow(),d=decide(p,src,end,revNow()),on=d.on,i=people.indexOf(p),used=SOURCES.filter(x=>src.includes(x.id));
   let why;
   if(p.fraud)why=(on?CAUGHT:MISSED)[i%3];
   else if(!on)why=PAID;
@@ -363,7 +445,12 @@ function file(){
   b.textContent=tr(`Claimant ${p.no}, risk score ${Math.round(score(p,src))}. `,`תיק מספר ${p.no}, ציון סיכון ${Math.round(score(p,src))}. `)
     +(p.fraud?(on?tr('Flagged, and committed fraud. ','סומן, ואכן בוצעה הונאה. '):tr('Committed fraud, and was missed. ','בוצעה הונאה, והיא הוחמצה. '))
              :(on?tr('Flagged, but did not commit fraud. ','סומן, אף שלא בוצעה הונאה. '):tr('Not flagged. ','לא סומן. ')));
-  b.style.fontWeight=500;box.replaceChildren(b,why[L()]);
+  const said=!d.read?'':on===d.model?tr(' A reviewer read the file and agreed with the model.',' בודק קרא את התיק והסכים עם המודל.')
+    :on?(p.fraud?tr(' The model missed this. A reviewer added the flag.',' המודל החמיץ את המקרה. בודק הוסיף את הסימון.'):tr(' The model did not flag this person. A reviewer did, by mistake.',' המודל לא סימן את האדם הזה. בודק סימן אותו בטעות.'))
+    :(p.fraud?tr(' The model flagged this. A reviewer cancelled the flag by mistake.',' המודל סימן את המקרה. בודק ביטל את הסימון בטעות.'):tr(' A reviewer read the file and cancelled the flag.',' בודק קרא את התיק וביטל את הסימון.'));
+  if(d.read&&!on&&d.model&&p.fraud)why=['',''];
+  if(d.read&&on&&!d.model&&!p.fraud)why=FORM_WHY;
+  b.style.fontWeight=500;box.replaceChildren(b,why[L()]+said);
 }
 svg.addEventListener('keydown',e=>{
   const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d||step<3)return;e.preventDefault();
@@ -384,11 +471,42 @@ for(const k of ['a','b']){
     const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);$(b.getAttribute('aria-controls')).hidden=!o});
 }
 $('aggr').addEventListener('input',e=>{my.aggr=+e.target.value;changed()});
+function drawReview(){
+  const none=tr('Choose...','בחרו...');
+  for(const k of ['goal','cost'])$(k).innerHTML=`<option value="">${none}</option>`+GOALS.map(g=>`<option value="${g.id}">${k==='goal'?tr(g.en,g.he):tr(...g.row)}</option>`).join('');
+  for(const k in ASK)$('f-'+k).innerHTML=`<legend>${tr(ASK[k].en,ASK[k].he)}</legend>`+ASK[k].opts.map(o=>`<label for="${k}-${o[0]}"><input type="radio" name="${k}" id="${k}-${o[0]}" value="${o[0]}">${o[1+L()]}</label>`).join('');
+}
+for(const k in ASK)$('f-'+k).addEventListener('change',e=>{my.rev[k]=k==='min'?+e.target.value:e.target.value;changed()});
+for(const k of ['goal','cost'])$(k).addEventListener('change',e=>{my.rev[k]=e.target.value;if(my.rev.goal&&my.rev.goal===my.rev.cost)my.rev[k==='goal'?'cost':'goal']='';changed()});
+const say=(id,v,c)=>id!=='days'?String(v):v===0?tr('Same day','באותו יום'):String(v);
+function verdict(a,b){ // a: the model alone, b: with the review
+  const v=my.rev,move=g=>b[g.id]===a[g.id]?0:(b[g.id]>a[g.id])===!!g.up?1:-1,by=id=>GOALS.find(g=>g.id===id),low=g=>tr(...g.row);
+  if(!v.goal)return tr('Choose what you are optimizing for.','בחרו מה אתם רוצים למטב.');
+  const g=by(v.goal),m=move(g),out=[];
+  out.push(v.who==='none'?tr('No one reviews yet, so nothing has changed.','עדיין אין בקרה אנושית, ולכן דבר לא השתנה.')
+    :m>0?tr('Your priority improved.','היעד שלכם השתפר.'):m<0?tr('Your priority got worse.','היעד שלכם הורע.'):tr('Your priority did not change.','היעד שלכם לא השתנה.'));
+  const worse=GOALS.filter(x=>move(x)<0&&x.id!==v.goal&&x.id!==v.cost);
+  if(v.cost&&v.who!=='none')out.push(move(by(v.cost))<0?tr('You paid the price you named.','הפשרה שבחרתם אכן התממשה.'):tr('You did not have to pay the price you named.','לא נאלצתם להתפשר על מה שבחרתם.'));
+  if(worse.length)out.push(tr('Also worse: ','הורעו גם: ')+worse.map(low).join('; ')+tr('. Can you justify that?','. האם תוכלו להצדיק זאת?'));
+  return out.join(' ');
+}
+function syncReview(){
+  const v=my.rev,t=100-my.aggr,a=results(my.src,t,null),b=results(my.src,t,v),off=v.who==='none';
+  for(const k in ASK)for(const o of ASK[k].opts)$(k+'-'+o[0]).checked=v[k]===o[0];
+  $('f-min').disabled=$('f-see').disabled=off;$('goal').value=v.goal;$('cost').value=v.cost;
+  const k=SKILL[v.see][v.min],pc=x=>Math.round(x*100)+'%';
+  $('skill').textContent=off?'':tr(`In this simulation, such a reviewer corrects about ${pc(k.fix)} of the model\u2019s mistakes and wrongly changes about ${pc(k.spoil)} of its right decisions. One reviewer needs ${+b.hours.toFixed(1)} hours for these files.`,`בסימולציה הזו, בודק כזה מתקן כ-${pc(k.fix)} מהטעויות של המודל ומשנה בטעות כ-${pc(k.spoil)} מההחלטות הנכונות שלו. בודק אחד זקוק ל-${+b.hours.toFixed(1)} שעות לתיקים האלה.`);
+  $('board').tHead.innerHTML=`<tr><th scope="col">${tr('For every 100 claimants','לכל 100 תובעי קצבה')}</th><th scope="col">${tr('Model alone','המודל לבדו')}</th><th scope="col">${tr('With review','עם בקרה')}</th></tr>`;
+  $('board').tBodies[0].innerHTML=GOALS.map(g=>{const x=a[g.id],y=b[g.id],m=x===y?0:(y>x)===!!g.up?1:-1;
+    return `<tr><th scope="row">${tr(...g.row)}${v.goal===g.id?`<mark>${tr('Your priority','היעד שלכם')}</mark>`:v.cost===g.id?`<mark class="cost">${tr('Price you accept','הפשרה שלכם')}</mark>`:''}</th><td>${say(g.id,x)}</td><td>${say(g.id,y)}<small class="${m>0?'good':m<0?'bad':''}">${m>0?tr('better','טוב יותר'):m<0?tr('worse','גרוע יותר'):tr('no change','ללא שינוי')}</small></td></tr>`}).join('');
+  $('verdict').textContent=verdict(a,b);
+}
 function changed(){sync();cancelAnimationFrame(raf);line=lineNow();paint();file();save()}
 function sync(){
   document.querySelectorAll('.srcs input').forEach(c=>c.checked=my.src.includes(c.dataset.s));
   $('aggr').value=my.aggr;$('val').textContent=my.aggr;
   $('slide').style.setProperty('--n',my.aggr/100);$('slide').style.setProperty('--p',`calc(6px + (100% - 12px)*${my.aggr/100})`);
+  syncReview();
   const t=100-my.aggr,c=count(my.src,t),n=c.tp+c.fp;
   const rule=t===100?tr('Flag nobody.','לא מסמנים אף אחד.'):t===0?tr('Flag everyone.','מסמנים את כולם.'):tr(`Flag a claimant when the risk score is ${t} or higher.`,`מסמנים כאשר ציון הסיכון הוא ${t} ומעלה.`);
   $('rule').textContent=rule;$('aggr').setAttribute('aria-valuetext',`${my.aggr}. ${rule}`);
@@ -399,6 +517,12 @@ function sync(){
       :tr(`${n} people are flagged. ${c.tp} of them committed fraud and ${c.fp} did not.`,`${n} אנשים סומנו. ${c.tp} מהם ביצעו הונאה ו-${c.fp} לא.`))
     +tr(` The model is right about ${c.tp+c.tn} of 100 people. Flagging nobody would be right about 90.`,` המודל צודק לגבי ${c.tp+c.tn} מתוך 100 אנשים. מודל שאינו מסמן אף אחד היה צודק לגבי 90.`);
 }
+function reviewText(){
+  const v=my.rev,t=100-my.aggr,a=results(my.src,t,null),b=results(my.src,t,v),g=GOALS.find(x=>x.id===v.goal),k=GOALS.find(x=>x.id===v.cost),opt=q=>ASK[q].opts.find(o=>o[0]===v[q])[1+L()],un=tr('not chosen','לא נבחר');
+  return tr('Human review','בקרה אנושית')+'\n'+tr('We optimize for: ','מה אנחנו ממטבים: ')+(g?tr(g.en,g.he):un)+'\n'+tr('We accept a worse result on: ','אנחנו מוכנים להתפשר על: ')+(k?tr(...k.row):un)+'\n'
+   +['who',...(v.who==='none'?[]:['min','see'])].map(q=>tr(ASK[q].en,ASK[q].he)+' '+opt(q)).join('\n')+'\n'+tr('Model alone, then with review:','המודל לבדו, ואז עם בקרה:')+'\n'
+   +GOALS.map(x=>`- ${tr(...x.row)}: ${say(x.id,a[x.id])} → ${say(x.id,b[x.id])}`).join('\n')+'\n';
+}
 function summary(){
   const t=100-my.aggr,c=count(my.src,t),i=L(),name=x=>(i?x.he:x.en)[0],none=tr('none','אין');
   const yes=SOURCES.filter(x=>my.src.includes(x.id)).map(name).join('; ')||none,no=SOURCES.filter(x=>!my.src.includes(x.id)).map(name).join('; ')||none;
@@ -406,27 +530,29 @@ function summary(){
 מקורות מידע שבהם נשתמש: ${yes}
 מקורות מידע שלא נשתמש בהם: ${no}
 אגרסיביות המודל: ${my.aggr} מתוך 100. ${$('rule').textContent}
-התוצאה לכל 100 תובעי קצבה:
+התוצאה לכל 100 תובעי קצבה, המודל לבדו:
 - הונאה שסומנה (TP): ${c.tp}
 - ללא הונאה, סומנו (FP): ${c.fp}
 - הונאה שהוחמצה (FN): ${c.fn}
 - ללא הונאה, לא סומנו (TN): ${c.tn}
-הנימוקים שלנו: `
+
+${reviewText()}הנימוקים שלנו: `
   :`Benefits fraud detection: our design
 Data sources we use: ${yes}
 Data sources we exclude: ${no}
 Model aggressiveness: ${my.aggr} of 100. ${$('rule').textContent}
-Result for every 100 claimants:
+Result for every 100 claimants, model alone:
 - Fraud, flagged (true positives): ${c.tp}
 - No fraud, flagged (false positives): ${c.fp}
 - Fraud, missed (false negatives): ${c.fn}
 - No fraud, not flagged (true negatives): ${c.tn}
-Our reasons: `;
+
+${reviewText()}Our reasons: `;
 }
 $('copy').addEventListener('click',async()=>{const text=summary(),box=$('paste');box.value=text;
   try{await navigator.clipboard.writeText(text);box.hidden=true;$('copied').textContent=tr('Copied. Paste it into your slide or memo.','הועתק. אפשר להדביק בשקופית או במזכר.')}
   catch{box.hidden=false;box.focus();box.select();$('copied').textContent=tr('Select and copy this text into your slide or memo.','סמנו והעתיקו את הטקסט לשקופית או למזכר.')}});
-$('reset').addEventListener('click',()=>{my={src:[...START.src],aggr:START.aggr};$('paste').hidden=true;$('copied').textContent='';changed()});
+$('reset').addEventListener('click',()=>{my={src:[...START.src],aggr:START.aggr,rev:{...NO_REVIEW}};$('paste').hidden=true;$('copied').textContent='';changed()});
 
 // ---------- Language ----------
 function speak(he){
@@ -434,7 +560,7 @@ function speak(he){
   $('to-en').setAttribute('aria-pressed',!he);$('to-he').setAttribute('aria-pressed',!!he);
   svg.setAttribute('aria-label',tr('Grid of 100 claimants. Use the arrow keys to open a file.','לוח של 100 תובעי קצבה. השתמשו במקשי החצים כדי לפתוח תיק.'));
   $('copied').textContent='';$('paste').hidden=true;
-  place();drawSources();sync();paint();file();save();
+  place();drawSources();drawReview();sync();paint();file();save();
 }
 $('to-en').addEventListener('click',()=>keep(()=>speak(false)));
 $('to-he').addEventListener('click',()=>keep(()=>speak(true)));
@@ -456,7 +582,8 @@ addEventListener('resize',watch);
 function save(){try{localStorage.setItem('benefits-fraud',JSON.stringify({...my,he:L()}))}catch{}}
 function start(old){
   let s=old;if(!s||!s.src){try{s=JSON.parse(localStorage.getItem('benefits-fraud'))}catch{}}
-  if(s&&Array.isArray(s.src))my={src:s.src.filter(x=>SOURCES.some(y=>y.id===x)),aggr:Math.max(0,Math.min(100,+s.aggr||0))};
+  if(s&&Array.isArray(s.src))my={src:s.src.filter(x=>SOURCES.some(y=>y.id===x)),aggr:Math.max(0,Math.min(100,+s.aggr||0)),rev:{...NO_REVIEW}};
+  if(s&&s.rev){for(const k in ASK)if(ASK[k].opts.some(o=>o[0]===s.rev[k]))my.rev[k]=s.rev[k];for(const k of ['goal','cost'])if(GOALS.some(g=>g.id===s.rev[k]))my.rev[k]=s.rev[k]}
   const tag=location.hash.slice(1);speak(tag==='he'||(tag!=='en'&&!!(s&&s.he)));watch();
 }
 window.claude?.hot?.snapshot?.(()=>({...my,he:L()}));
